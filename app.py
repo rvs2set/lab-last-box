@@ -1,3 +1,11 @@
+import json
+import os
+from pathlib import Path
+
+from fastapi import FastAPI, Response
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field, StrictInt
+
 class BusinessError(Exception):
     def __init__(self, status: int, code: str):
         super().__init__(code)
@@ -32,3 +40,43 @@ class Shop:
 
     def state(self):
         return {"available": dict(self.available), "active_ids": sorted(self.active)}
+
+
+DEFAULT_CONFIG = Path(__file__).parent / "examples" / "config.json"
+class ReservationIn(BaseModel):
+    id: str = Field(pattern=r"^[A-Za-z0-9_-]+$")
+    sku: str
+    quantity: StrictInt
+
+
+def load_stock(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)["stock"]
+
+
+def create_app(config_path=None):
+    path = config_path or os.environ.get("APP_CONFIG") or DEFAULT_CONFIG
+    shop = Shop(load_stock(path))
+    application = FastAPI(title="Последняя коробка")
+
+    @application.exception_handler(BusinessError)
+    async def business_error_handler(_request, exc):
+        return JSONResponse(status_code=exc.status, content={"detail": exc.code})
+
+    @application.post("/reservations", status_code=201)
+    def create_reservation(body: ReservationIn):
+        return {"id": shop.reserve(body.id, body.sku, body.quantity)}
+
+    @application.delete("/reservations/{reservation_id}", status_code=204)
+    def cancel_reservation(reservation_id: str):
+        shop.cancel(reservation_id)
+        return Response(status_code=204)
+
+    @application.get("/state")
+    def get_state():
+        return shop.state()
+
+    return application
+
+
+app = create_app()
