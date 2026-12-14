@@ -6,6 +6,7 @@ from fastapi import FastAPI, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, StrictInt
 
+
 class BusinessError(Exception):
     def __init__(self, status: int, code: str):
         super().__init__(code)
