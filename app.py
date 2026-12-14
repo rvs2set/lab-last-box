@@ -81,5 +81,4 @@ def create_app(config_path=None):
 
 
 app = create_app()
-import os
 
