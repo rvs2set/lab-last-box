@@ -2,24 +2,6 @@ import pytest
 
 from app import BusinessError, Shop
 
-@pytest.fixture
-def shop():
-    return Shop({"A": 5})
-
-def test_reserve_decreases_stock(shop):
-    assert shop.reserve("r1", "A", 5) == "r1"
-    assert shop.state() == {"available": {"A": 0}, "active_ids": ["r1"]}
-
-
-def test_duplicate_id(shop):
-    shop.reserve("r1", "A", 1)
-    with pytest.raises(BusinessError) as err:
-        shop.reserve("r1", "A", 1)
-    assert (err.value.status, err.value.code) == (409, "duplicate_id")
-import pytest
-
-from app import BusinessError, Shop
-
 
 @pytest.fixture
 def shop():
