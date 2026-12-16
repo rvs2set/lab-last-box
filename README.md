@@ -1,10 +1,10 @@
-# Вариант 1. «Последняя коробка»
+Вариант 1. «Последняя коробка»
 Сервис резервирования товаров для магазина. Резервирует товар, отменяет резервы и показывает доступные остатки. Python 3.12, FastAPI, состояние хранится в памяти процесса
 
 SHA коммита:
 0ab066b0f877a1eaec5d692461a08346e3a9a81e
 
-## Установка
+ Установка
 
 ```bash
 git clone https://github.com/rvs2set/lab-last-box
@@ -16,7 +16,7 @@ python -m pip install -r requirements-dev.txt
 
 Версии зависимостей зафиксированы в `requirements-dev.txt`
 
-## Запуск сервера
+Запуск сервера
 
 ```bash
 python -m uvicorn app:app
@@ -28,14 +28,14 @@ python -m uvicorn app:app
 APP_CONFIG=/path/to/config.json python -m uvicorn app:app
 ```
 
-## Тесты и линтер
+Тесты и линтер
 
 ```bash
 python -m pytest -q
 ruff check .
 ```
 
-## Демонстрационные запросы
+Демонстрационные запросы
 
 Выполнять по порядку на  запущенном сервере
 
@@ -86,8 +86,7 @@ curl -i -X POST http://127.0.0 \
 curl -i http://127.0.0
 ```
 Ответ: `200`, тело `{"available":{"A":4},"active_ids":["r2"]}`
-
-## Коды ошибок
+Коды ошибок
 
 | Операция | Статус | detail |
 |---|---|---|
@@ -99,7 +98,7 @@ curl -i http://127.0.0
 
 Запрос без обязательного поля или с некорректным JSON даёт 422 со стандартным телом FastAPI.
 
-## GitHub Actions
+GitHub Actions
 
 - Запуск с ошибкой: https://github.com/rvs2set/lab-last-box/actions/runs/49331724685
 - Запуск после исправления: https://github.com/rvs2set/lab-last-box/actions/runs/49332183639
